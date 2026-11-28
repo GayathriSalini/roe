@@ -49,6 +49,12 @@
   }
   window.harvestRenderLinks = renderLinks;
 
+  // The header "N marks" only updates through the page's own answer form; our direct cmd answers bypass it, so it showed
+  // 0 while the server had 66. Refresh it from the signed receipt (server truth) every 30 s.
+  clearInterval(H._marks);
+  const updMarks = async () => { try { const r = await M().cmd({ t: "receipt" }); if (r?.claims?.total !== undefined) { S().total = r.claims.total; const el = document.querySelector("#marks"); if (el) el.textContent = `${r.claims.total} marks`; } } catch (_) {} };
+  updMarks(); H._marks = setInterval(updMarks, 30000);
+
   // Forensics desk asks about what you saw ("room entered just before X", "the whiteboard in Lab 3 said ...", counts of
   // rooms). The page log (#log) has those lines but only keeps the last ~80, so keep every new line with its number.
   // #log numbers lines with a CSS counter (not in the text) and trims to ~80 lines: seed once, then observe additions.
