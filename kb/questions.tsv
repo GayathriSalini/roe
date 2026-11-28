@@ -1,0 +1,531 @@
+exam	id	title	endpoints	hints
+tds-2025-01-ga1	q-vs-code-version	VS Code Version		
+tds-2025-01-ga1	q-uv-http-get	Make HTTP requests with uv		
+tds-2025-01-ga1	q-npx-prettier	Run command with npx		
+tds-2025-01-ga1	q-use-google-sheets	Use Google Sheets		
+tds-2025-01-ga1	q-use-excel	Use Excel		
+tds-2025-01-ga1	q-use-devtools	Use DevTools		
+tds-2025-01-ga1	q-count-wednesdays	Count Wednesdays		
+tds-2025-01-ga1	q-extract-csv-zip	Extract CSV from a ZIP		
+tds-2025-01-ga1	q-use-json	Use JSON		
+tds-2025-01-ga1	q-multi-cursor-json	Multi-cursor edits to convert to JSON		
+tds-2025-01-ga1	q-css-selectors	CSS selectors		
+tds-2025-01-ga1	q-unicode-data	Process files with different encodings		
+tds-2025-01-ga1	q-use-github	Use GitHub		github.com
+tds-2025-01-ga1	q-replace-across-files	Replace across files		
+tds-2025-01-ga1	q-list-files-attributes	List files and attributes		
+tds-2025-01-ga1	q-move-rename-files	Move and rename files		
+tds-2025-01-ga1	q-compare-files	Compare files		
+tds-2025-01-ga1	q-sql-ticket-sales	SQL: Ticket Sales		github.com,POST
+tds-2025-01-ga2	q-markdown	Write documentation in Markdown		canvas,github.com
+tds-2025-01-ga2	q-image-compression	Compress an image		
+tds-2025-01-ga2	q-github-pages	Host your portfolio on GitHub Pages	/proxy/${i}	github.com
+tds-2025-01-ga2	q-use-colab	Use Google Colab		
+tds-2025-01-ga2	q-use-colab-image-library	Use an Image Library in Google Colab	./lenna.webp	canvas
+tds-2025-01-ga2	q-vercel-python	Deploy a Python API to Vercel		vercel
+tds-2025-01-ga2	q-github-action	Create a GitHub Action		github.com
+tds-2025-01-ga2	q-docker-hub-image	Push an image to Docker Hub	/proxy/${a};/proxy/https://hub.docker.com/v2/auth/token	POST
+tds-2025-01-ga2	q-fastapi	Write a FastAPI server to serve data	${a}?${p.toString()}	
+tds-2025-01-ga2	q-llamafile	Run a local LLM with Llamafile	/proxy/${i}/v1/chat/completions;https://api.example.com/data	github.com,vercel,openai,POST
+tds-2025-01-ga3	q-llm-sentiment-analysis	LLM Sentiment Analysis		pyodide,openai,POST
+tds-2025-01-ga3	q-token-cost	LLM Token Cost		openai
+tds-2025-01-ga3	q-generate-addresses-with-llms	Generate addresses with LLMs		openai
+tds-2025-01-ga3	q-llm-vision	LLM Vision		canvas,openai,POST
+tds-2025-01-ga3	q-llm-embeddings	LLM Embeddings		pyodide,openai,POST
+tds-2025-01-ga3	q-embedding-similarity	Embedding Similarity		pyodide,POST
+tds-2025-01-ga3	q-vector-databases	Vector Databases		POST
+tds-2025-01-ga3	q-function-calling	Function Calling		openai
+tds-2025-01-ga3	q-get-llm-to-say-yes	Get an LLM to say Yes	https://aipipe.org/openai/v1/chat/completions	github.com,duckdb,openai,aipipe,POST
+tds-2025-01-ga4	q-scrape-imdb-movies	Scrape IMDb movies	/proxy/https://www.imdb.com/search/title/?user_rating=${p},${r}	
+tds-2025-01-ga4	q-wikipedia-outline	Wikipedia Outline	/proxy/${i}	
+tds-2025-01-ga4	q-bbc-weather-api	Scrape the BBC Weather API	/proxy/https://locator-service.api.bbci.co.uk/locations?;/proxy/https://weather-broker-cdn.api.bbci.co.uk/en/forecast/aggregated/${r}	
+tds-2025-01-ga4	q-nominatim-api	Find the bounding box of a city		
+tds-2025-01-ga4	q-hacker-news-search	Search Hacker News	/proxy/https://hnrss.org/newest?	duckdb,openai,POST
+tds-2025-01-ga4	q-find-newest-github-user	Find newest GitHub user	https://api.github.com/search/users?q=location:${r}+followers:%3E=${e}&sort=join	github.com
+tds-2025-01-ga4	q-scheduled-github-actions	Create a Scheduled GitHub Action		github.com
+tds-2025-01-ga4	q-extract-tables-from-pdf	Extract tables from PDF		
+tds-2025-01-ga4	q-pdf-to-markdown	Convert a PDF to Markdown		github.com,openai,POST
+tds-2025-01-ga5	q-clean-up-excel-sales-data	Clean up Excel sales data		
+tds-2025-01-ga5	q-clean-up-student-marks	Clean up student marks		
+tds-2025-01-ga5	q-apache-log-requests	Apache log requests		
+tds-2025-01-ga5	q-apache-log-downloads	Apache log downloads		
+tds-2025-01-ga5	q-clean-up-sales-data	Clean up sales data		
+tds-2025-01-ga5	q-parse-partial-json	Parse partial JSON		
+tds-2025-01-ga5	q-extract-nested-json-keys	Extract nested JSON keys		duckdb
+tds-2025-01-ga5	q-duckdb-social-media-interactions	DuckDB: Social Media Interactions		duckdb,POST
+tds-2025-01-ga5	q-transcribe-youtube	Transcribe a YouTube video		canvas,audio
+tds-2025-01-ga5	q-image-jigsaw	Reconstruct an image	jigsaw.webp	canvas,duckdb,POST
+tds-2025-01-roe	q-fastapi-proxy	Write a FastAPI proxy server		
+tds-2025-01-roe	q-stackoverflow-common-tags	Find common tags on StackOverflow		POST
+tds-2025-01-roe	q-least-unique-subjects-from-csv	Least unique subjects from CSV		
+tds-2025-01-roe	q-extract-tables-from-pdf	Extract tables from PDF		duckdb
+tds-2025-01-roe	q-duckdb-sales-over-time	DuckDB: Sales Over Time		duckdb
+tds-2025-01-roe	q-move-rename-files	Move and rename files		
+tds-2025-01-roe	q-llm-embeddings	LLM Embeddings		openai,POST
+tds-2025-01-roe	q-region-containing-point	Region Containing Point	data-cities-regions.json	
+tds-2025-01-roe	q-shortest-path-between-cities	Shortest Path Between Cities	data-cities-shortest-paths.json	
+tds-2025-01-roe	q-calculate-correlation	Calculate correlation		
+tds-2025-05-ga1	q-vs-code-version	VS Code Version		
+tds-2025-05-ga1	q-github-copilot	GitHub Copilot Extension		
+tds-2025-05-ga1	q-uv-http-post	POST HTTP requests with uv		POST
+tds-2025-05-ga1	q-npx-prettier	Run command with npx		
+tds-2025-05-ga1	q-use-google-sheets	Use Google Sheets		
+tds-2025-05-ga1	q-use-excel	Use Excel		
+tds-2025-05-ga1	q-use-devtools	Use DevTools		
+tds-2025-05-ga1	q-count-weekends	Count Weekend Days		
+tds-2025-05-ga1	q-extract-json-zip	Extract JSON from a ZIP		
+tds-2025-05-ga1	q-sort-filter-json	Sort and Filter a JSON Product Catalog		
+tds-2025-05-ga1	q-compare-json	Compare JSON Configuration Table		
+tds-2025-05-ga1	q-multi-cursor-json	Multi-cursor edits to convert to JSON		
+tds-2025-05-ga1	q-css-selectors-sum	CSS: Featured-Sale Discount Sum		
+tds-2025-05-ga1	q-unicode-data	Process files with different encodings		
+tds-2025-05-ga1	q-use-github	Use GitHub		github.com
+tds-2025-05-ga1	q-replace-across-files	Replace across files		
+tds-2025-05-ga1	q-llm-embed	LLM CLI: Generate Embedding Vector		openai
+tds-2025-05-ga1	q-list-files-attributes	List files and attributes		
+tds-2025-05-ga1	q-move-rename-files	Move and rename files		
+tds-2025-05-ga1	q-sql-order-average	SQL: Average Order Value		github.com,openai,POST
+tds-2025-05-ga2	q-markdown-gfm	Write documentation in GitHub Flavored Markdown		canvas,POST
+tds-2025-05-ga2	q-image-compression-dynamic	Compress an image		canvas
+tds-2025-05-ga2	q-github-pages	Host your portfolio on GitHub Pages	/proxy/${a}	github.com
+tds-2025-05-ga2	q-use-colab	Use Google Colab		
+tds-2025-05-ga2	q-use-colab-image-library	Use an Image Library in Google Colab	./lenna.webp	canvas
+tds-2025-05-ga2	q-vercel-python	Deploy a Python API to Vercel		vercel
+tds-2025-05-ga2	q-github-action	Create a GitHub Action		github.com
+tds-2025-05-ga2	q-docker-hub-image	Push an image to Docker Hub	/proxy/${i};/proxy/https://hub.docker.com/v2/auth/token	POST
+tds-2025-05-ga2	q-github-codespaces	Create a GitHub Codespace	https://api.github.com/repos/${e}/codespaces;https://api.github.com/repos/${e}/license	github.com
+tds-2025-05-ga2	q-fastapi	Write a FastAPI server to serve data	${i}?${d.toString()}	
+tds-2025-05-ga2	q-google-oauth-fastapi	FastAPI Google OAuth Login Verification		
+tds-2025-05-ga2	q-ollama	Local Ollama Endpoint	${a.replace(/\/$/,;https://api.example.com/data	github.com,vercel,POST
+tds-2025-05-ga3	q-llm-sentiment-analysis	LLM Sentiment Analysis		pyodide,openai,POST
+tds-2025-05-ga3	q-token-cost	LLM Token Cost		openai
+tds-2025-05-ga3	q-generate-addresses-with-llms	Generate addresses with LLMs		openai
+tds-2025-05-ga3	q-llm-vision	LLM Vision		canvas,openai,POST
+tds-2025-05-ga3	q-llm-embeddings	LLM Embeddings		openai,POST
+tds-2025-05-ga3	q-llm-multimodal-embeddings	Multimodal Embeddings		pyodide
+tds-2025-05-ga3	q-embedding-similarity	Embedding Similarity		pyodide,POST
+tds-2025-05-ga3	q-vector-databases	Vector Databases		POST
+tds-2025-05-ga3	q-rag-typscript-book	RAG: TypeScript Book		github.com
+tds-2025-05-ga3	q-function-calling	Function Calling		openai
+tds-2025-05-ga3	q-get-llm-to-say-yes	Get an LLM to say Yes	https://aipipe.org/openai/v1/chat/completions	openai,aipipe,POST
+tds-2025-05-ga3	q-llm-image-generation	LLM Image Generation		openai,POST
+tds-2025-05-ga3	q-llm-speech	LLM Speech		openai,POST,audio
+tds-2025-05-ga3	q-llm-evals	LLM Evaluation		github.com,openai,aipipe,POST,audio
+tds-2025-05-ga4	q-scrape-imdb-movies	Scrape IMDb movies	/proxy/https://www.imdb.com/search/title/?user_rating=${h},${r}	
+tds-2025-05-ga4	q-wikipedia-outline	Wikipedia Outline	/proxy/${i}	
+tds-2025-05-ga4	q-bbc-weather-api	Scrape the BBC Weather API	/proxy/https://locator-service.api.bbci.co.uk/locations?;/proxy/https://weather-broker-cdn.api.bbci.co.uk/en/forecast/aggregated/${r}	
+tds-2025-05-ga4	q-nominatim-api	Find the bounding box of a city		
+tds-2025-05-ga4	q-hacker-news-search	Search Hacker News	/proxy/https://hnrss.org/newest?	duckdb,openai,POST
+tds-2025-05-ga4	q-find-newest-github-user	Find newest GitHub user	https://api.github.com/search/users?q=location:${r}+followers:%3E=${e}&sort=join	github.com
+tds-2025-05-ga4	q-scheduled-github-actions	Create a Scheduled GitHub Action		github.com
+tds-2025-05-ga4	q-extract-tables-from-pdf	Extract tables from PDF		
+tds-2025-05-ga4	q-pdf-to-markdown	Convert a PDF to Markdown		
+tds-2025-05-ga4	q-crawl-html	Count crawled HTML files		
+tds-2025-05-ga4	q-html-to-md-table	Convert HTML table to Markdown		
+tds-2025-05-ga4	q-playwright-table	Sum table values with Playwright		github.com,openai,POST
+tds-2025-05-ga5	q-clean-up-excel-sales-data	Clean up Excel sales data		
+tds-2025-05-ga5	q-clean-up-student-marks	Clean up student marks		
+tds-2025-05-ga5	q-apache-log-requests	Apache log requests		
+tds-2025-05-ga5	q-apache-log-downloads	Apache log downloads		
+tds-2025-05-ga5	q-clean-up-sales-data	Clean up sales data		
+tds-2025-05-ga5	q-parse-partial-json	Parse partial JSON		
+tds-2025-05-ga5	q-extract-nested-json-keys	Extract nested JSON keys		duckdb
+tds-2025-05-ga5	q-duckdb-social-media-interactions	DuckDB: Social Media Interactions		duckdb,POST
+tds-2025-05-ga5	q-duckdb-customer-segmentation	DuckDB: Customer Segmentation Analytics		duckdb
+tds-2025-05-ga5	q-dbt-customer-analytics	dbt: Customer Analytics Model		
+tds-2025-05-ga5	q-transcribe-youtube	Transcribe a YouTube video		canvas,audio
+tds-2025-05-ga5	q-image-jigsaw	Reconstruct an image	jigsaw.webp	canvas,duckdb,POST
+tds-2025-05-ga6	q-correlate-pair	Correlation Analysis: Health Data		
+tds-2025-05-ga6	q-correlation-matrix	Correlation Matrix: Marketing Analytics		
+tds-2025-05-ga6	q-correlation-strength	HR Analytics: Employee Satisfaction Factors		
+tds-2025-05-ga6	q-regression-pair	Real Estate Analytics: Price Prediction		
+tds-2025-05-ga6	q-regression-strength	E-commerce Analytics: Conversion Rate Factors		
+tds-2025-05-ga6	q-regression-fit	Manufacturing Analytics: Equipment Maintenance Costs		
+tds-2025-05-ga6	q-forecast-linear	Supply Chain Forecasting: Product Demand		
+tds-2025-05-ga6	q-forecast-accuracy	Financial Forecasting: Model Accuracy Comparison		
+tds-2025-05-ga6	q-iqr	Quality Control: Pharmaceutical Batch Outlier Detection		
+tds-2025-05-ga6	q-python-datetime-analysis	Python: Service Request DateTime Pattern Analysis		
+tds-2025-05-ga6	q-sql-correlation	SQL: E-learning Platform Correlation Analysis		
+tds-2025-05-ga6	q-sql-regression	SQL: Logistics Delivery Time Regression Analysis		duckdb
+tds-2025-05-ga6	q-duckdb-correlation-analysis	DuckDB: Multi-Table Correlation Analysis with Mixed DateTime Formats		duckdb
+tds-2025-05-ga6	q-duckdb-regression-analysis	DuckDB: Multi-Table Linear Regression Analysis with Mixed DateTime Formats		duckdb
+tds-2025-05-ga6	q-geospatial-excel-analysis	Excel: Geospatial Data Analysis		
+tds-2025-05-ga6	q-network-shortest-path	Network Analysis: Shortest Path in Social Network Graph		github.com,duckdb,POST
+tds-2025-05-roe	q-sql-correlation-github-pages	SQL: Korrelation & GitHub Pages	/proxy/${p}	
+tds-2025-05-roe	q-fastapi-vision-translate-captcha	FastAPI + Vision + \xDCbersetzung: Captcha l\xF6sen		canvas,POST
+tds-2025-05-roe	q-fastapi-llm-query	FastAPI: LLM-Driven Data Querying	${S}?q=${encodeURIComponent(b)}	
+tds-2025-05-roe	q-fastapi-clean-csv	FastAPI: Data Cleansing and Analysis from Messy CSV		POST
+tds-2025-05-roe	q-github-action-playwright	GitHub Action: Scrape Table Sums with Playwright	/proxy/${g}	github.com
+tds-2025-05-roe	q-region-containing-point	Region Containing Point	data-cities-regions.json	
+tds-2025-05-roe	q-shortest-path-between-cities	Shortest Path Between Cities	data-cities-shortest-paths.json	
+tds-2025-05-roe	q-compare-json-keys	Deep JSON Comparison: Key Path Differences		
+tds-2025-05-roe	q-css-selectors-regression	CSS Selectors + Regression: Web Analytics Trend		
+tds-2025-05-roe	q-pdf-table-fastapi	PDF Table Parsing + FastAPI: Automated Invoice Analysis		POST
+tds-2025-09-ga1	q-vs-code-version	VS Code Version		
+tds-2025-09-ga1	q-github-copilot	GitHub Copilot Extension		
+tds-2025-09-ga1	q-uv-http-post	POST HTTP requests with uv		POST
+tds-2025-09-ga1	q-npx-prettier	Run command with npx		
+tds-2025-09-ga1	q-use-google-sheets	Use Google Sheets		
+tds-2025-09-ga1	q-use-excel	Use Excel		
+tds-2025-09-ga1	q-use-devtools	Use DevTools		
+tds-2025-09-ga1	q-count-weekends	Count Weekend Days		
+tds-2025-09-ga1	q-extract-json-zip	Extract JSON from a ZIP		
+tds-2025-09-ga1	q-sort-filter-json	Sort and Filter a JSON Product Catalog		
+tds-2025-09-ga1	q-multi-cursor-json	Multi-cursor edits to convert to JSON		
+tds-2025-09-ga1	q-css-selectors-sum	CSS: Featured-Sale Discount Sum		
+tds-2025-09-ga1	q-unicode-data	Process files with different encodings		
+tds-2025-09-ga1	q-use-github	Use GitHub		github.com
+tds-2025-09-ga1	q-replace-across-files	Replace across files		
+tds-2025-09-ga1	q-move-rename-files	Move and rename files		
+tds-2025-09-ga1	q-sql-order-average	SQL: Average Order Value		
+tds-2025-09-ga1	q-regex-email-validation	Regex email validation		
+tds-2025-09-ga1	q-compare-files	Compare files		
+tds-2025-09-ga1	q-calculate-variance	Calculate variance		
+tds-2025-09-ga1	q-sql-average-salary	SQL: Average salary by department		pyodide
+tds-2025-09-ga1	q-llm-sentiment-analysis	LLM Sentiment Analysis		github.com,pyodide,openai,aipipe,POST
+tds-2025-09-ga2	q-markdown-architecture	Author a deployment architecture markdown		canvas
+tds-2025-09-ga2	q-image-compression-dynamic	Compress an image		canvas
+tds-2025-09-ga2	q-github-pages	Host your portfolio on GitHub Pages	/proxy/${n}	github.com
+tds-2025-09-ga2	q-colab-secrets-drive	Harden a Colab secrets + Drive workflow		
+tds-2025-09-ga2	q-vercel-latency	Deploy a POST analytics endpoint to Vercel		vercel,POST
+tds-2025-09-ga2	q-github-action	Create a GitHub Action		github.com
+tds-2025-09-ga2	q-github-action-cache	Create a GitHub Action with dependency caching		github.com
+tds-2025-09-ga2	q-huggingface-docker	Publish a Docker Space with environment guardrails		
+tds-2025-09-ga2	q-docker-hub-image	Push an image to Docker Hub	/proxy/${a};/proxy/https://hub.docker.com/v2/auth/token	POST
+tds-2025-09-ga2	q-github-codespaces-devcontainer	Configure a Codespace devcontainer	https://api.github.com/repos/${r}/codespaces;https://api.github.com/repos/${r}/contents/.devcontainer/devcontainer.json	github.com,POST
+tds-2025-09-ga2	q-fastapi	Write a FastAPI server to serve data	${a}?${p.toString()}	
+tds-2025-09-ga2	q-google-oauth-fastapi	FastAPI Google OAuth Login Verification		
+tds-2025-09-ga2	q-ollama	Local Ollama Endpoint	${n.replace(/\/$/,;https://api.example.com/data	github.com,vercel,POST
+tds-2025-09-ga3	q-vibe-code-github-api	Vibe Code a GitHub API app	https://aipipe.org/openai/v1/chat/completions	github.com,openai,aipipe,POST
+tds-2025-09-ga3	q-vibe-code-data-crunching	Vibe Code a data crunching app	https://aipipe.org/openai/v1/chat/completions	openai,aipipe,POST
+tds-2025-09-ga3	q-claude-artifacts	Build and share an app on Claude Artifacts	/proxy/${s}	
+tds-2025-09-ga3	q-gemini-canvas	Build and share an app on Gemini Canvas	/proxy/${s}	canvas
+tds-2025-09-ga3	q-github-copilot	Build an app using GitHub Copilot Chat		
+tds-2025-09-ga3	q-jules-pr	Submit a Jules-generated pull request		github.com
+tds-2025-09-ga3	q-fastapi-coder	FastAPI + CLI Coding Agent		
+tds-2025-09-ga3	q-github-copilot-cli-logs	Use GitHub Copilot CLI		
+tds-2025-09-ga3	q-llm-bash	Execute a Bash pipeline using the llm CLI tool	https://aipipe.org/openai/v1/chat/completions	openai,aipipe,POST
+tds-2025-09-ga3	q-ipify-llms-txt	Draft an llms.txt entry for ipify	https://aipipe.org/openai/v1/chat/completions	openai,aipipe,POST
+tds-2025-09-ga3	q-jules-test-case	Ship a Jules-authored test workflow		canvas,github.com,vercel,openai,POST,audio
+tds-2025-09-ga4	q-llm-sentiment-analysis	LLM Sentiment Analysis		pyodide,openai,POST
+tds-2025-09-ga4	q-token-cost	LLM Token Cost		openai
+tds-2025-09-ga4	q-generate-addresses-with-llms	Generate addresses with LLMs		openai
+tds-2025-09-ga4	q-llm-vision	LLM Vision		canvas,openai,POST
+tds-2025-09-ga4	q-llm-embeddings	LLM Embeddings		openai,POST
+tds-2025-09-ga4	q-llm-multimodal-embeddings	Multimodal Embeddings		pyodide
+tds-2025-09-ga4	q-embedding-similarity	Embedding Similarity		pyodide,POST
+tds-2025-09-ga4	q-vector-databases	Vector Databases		POST
+tds-2025-09-ga4	q-rag-typscript-book	RAG: TypeScript Book		github.com
+tds-2025-09-ga4	q-function-calling	Function Calling		openai
+tds-2025-09-ga4	q-get-llm-to-say-yes	Get an LLM to say Yes	https://aipipe.org/openai/v1/chat/completions	openai,aipipe,POST
+tds-2025-09-ga4	q-llm-image-generation	LLM Image Generation		openai,POST
+tds-2025-09-ga4	q-llm-speech	LLM Speech		openai,POST,audio
+tds-2025-09-ga4	q-llm-evals	LLM Evaluation		github.com,openai,aipipe,POST,audio
+tds-2025-09-ga5	q-scrape-imdb-movies	Scrape IMDb movies	/proxy/https://www.imdb.com/search/title/?user_rating=${h},${r}	
+tds-2025-09-ga5	q-wikipedia-outline	Wikipedia Outline	/proxy/${i}	
+tds-2025-09-ga5	q-bbc-weather-api	Scrape the BBC Weather API	/proxy/https://locator-service.api.bbci.co.uk/locations?;/proxy/https://weather-broker-cdn.api.bbci.co.uk/en/forecast/aggregated/${r}	
+tds-2025-09-ga5	q-nominatim-api	Find the bounding box of a city		
+tds-2025-09-ga5	q-hacker-news-search	Search Hacker News	/proxy/https://hnrss.org/newest?	duckdb,openai,POST
+tds-2025-09-ga5	q-find-newest-github-user	Find newest GitHub user	https://api.github.com/search/users?q=location:${r}+followers:%3E=${e}&sort=join	github.com
+tds-2025-09-ga5	q-scheduled-github-actions	Create a Scheduled GitHub Action		github.com
+tds-2025-09-ga5	q-extract-tables-from-pdf	Extract tables from PDF		
+tds-2025-09-ga5	q-pdf-to-markdown	Convert a PDF to Markdown		
+tds-2025-09-ga5	q-crawl-html	Count crawled HTML files		
+tds-2025-09-ga5	q-html-to-md-table	Convert HTML table to Markdown		
+tds-2025-09-ga5	q-playwright-table	Sum table values with Playwright		github.com,openai,POST
+tds-2025-09-ga6	q-excel-operational-metrics	Excel: Operational margin consolidation		
+tds-2025-09-ga6	q-editor-incident-tags	Editor: Normalise incident tags		
+tds-2025-09-ga6	q-shell-log-latency	Shell: Filter live traffic logs		POST
+tds-2025-09-ga6	q-shell-log-download-errors	Shell: Quantify download failures		POST
+tds-2025-09-ga6	q-openrefine-supplier-spend	OpenRefine: Supplier spend consolidation		
+tds-2025-09-ga6	q-json-sensor-rollup	JSON: Sensor roll-up analytics		
+tds-2025-09-ga6	q-json-customer-flatten	JSON: Flatten nested customer orders		duckdb
+tds-2025-09-ga6	q-duckdb-inventory-turnover	DuckDB: Inventory turnover diagnostics		duckdb
+tds-2025-09-ga6	q-duckdb-engagement-cohorts	DuckDB: Engagement cohort analysis		duckdb
+tds-2025-09-ga6	q-dbt-operations-dashboard	dbt: Operations performance mart		
+tds-2025-09-ga6	q-transcribe-tech-talk	Transcribe a reliability tech talk		canvas,POST,audio
+tds-2025-09-ga6	q-image-jigsaw	Reconstruct an image	jigsaw.webp	canvas,github.com,duckdb,openai,POST,audio
+tds-2025-09-roe	q-steganography-decode	Image Steganography: Extract Hidden Message		seedrandom
+tds-2025-09-roe	q-fastapi-timeseries-cache	FastAPI Time-Series Analytics with Caching	${k}?${g.toString()};${k}?${x.toString()}	seedrandom
+tds-2025-09-roe	q-copilot-data-transform	GitHub Copilot Data Transformation		seedrandom,duckdb
+tds-2025-09-roe	q-duckdb-uptime-analysis	DuckDB: Service Uptime Window Analysis		seedrandom,duckdb
+tds-2025-09-roe	q-embedding-document-search	Embedding-Based Document Search		openai
+tds-2025-09-roe	q-github-action-matrix-artifacts	GitHub Actions: Matrix Build with Artifacts		github.com
+tds-2025-09-roe	q-network-mst-cost	Network Analysis: Minimum Spanning Tree Cost		
+tds-2025-09-roe	q-csv-sales-analysis-server	Extract and Analyze CSV Sales Data from ZIP		seedrandom
+tds-2025-09-roe	q-config-merge-conflicts	Three-Way Configuration Merge: Detect Conflicts		
+tds-2025-09-roe	q-region-containing-point-server	Region Containing Point	data-cities-regions.json	
+tds-2025-09-roe	q-shortest-path-between-cities-server	Shortest Path Between Cities	data-cities-shortest-paths.json	
+tds-2026-01-ga1	q-prompt-debugging	Debug and Improve a Failing Prompt	https://aipipe.org/openai/v1/chat/completions	openai,aipipe,POST
+tds-2026-01-ga1	q-get-llm-to-say-yes	Get an LLM to say Yes	https://aipipe.org/openai/v1/chat/completions	openai,aipipe,POST
+tds-2026-01-ga1	q-llm-bash	Execute a Bash pipeline using the llm CLI tool	https://aipipe.org/openai/v1/chat/completions	openai,aipipe,POST
+tds-2026-01-ga1	q-vibe-code-data-crunching	Vibe Code a data crunching app	https://aipipe.org/openai/v1/chat/completions	openai,aipipe,POST
+tds-2026-01-ga1	q-vercel-v0-app	Build and deploy an app on Vercel v0	/proxy/${u}	vercel
+tds-2026-01-ga1	q-ai-python-debugging-server	Debug Python Code with AI Coding Agent		
+tds-2026-01-ga1	q-ai-output-verification	Verify and Fix AI-Generated Code		
+tds-2026-01-ga1	q-ai-tool-selection	Choose and Justify AI Tools for a Project		vercel,openai,POST
+tds-2026-01-ga1	q-python-refactor-server	Refactor Python Code with VS Code		
+tds-2026-01-ga1	q-replace-across-files	Replace across files		
+tds-2026-01-ga1	q-rename-files-server	Reorganize Files with Shell Commands		
+tds-2026-01-ga1	q-asciirec-server	Record Terminal Session with asciinema		
+tds-2026-01-ga1	q-copilot-cli-server	Use GitHub Copilot CLI		
+tds-2026-01-ga1	q-use-excel	Use Excel		
+tds-2026-01-ga1	q-use-google-sheets	Use Google Sheets		
+tds-2026-01-ga1	q-generate-schema	Infer SQL Schema from CSVs		
+tds-2026-01-ga1	q-sql-average-salary	SQL: Average salary by department		
+tds-2026-01-ga1	q-embedding-search-ranking	Build Semantic Search with Re-ranking		openai,POST
+tds-2026-01-ga1	q-vector-databases	Vector Databases		POST
+tds-2026-01-ga1	q-use-devtools	Use DevTools		
+tds-2026-01-ga1	q-css-selectors-sum	CSS: Featured-Sale Discount Sum		
+tds-2026-01-ga1	q-trick-question-server	Simple Question		
+tds-2026-01-ga1	q-use-github	Use GitHub		github.com
+tds-2026-01-ga1	q-multi-tool-integration	Build an AI-Powered Data Pipeline		vercel,openai,POST
+tds-2026-01-ga1	q-ai-cost-optimization	Optimize AI System Costs		
+tds-2026-01-ga1	q-ai-caching-optimization	Optimize AI System with Caching Strategies	${y}/analytics	POST
+tds-2026-01-ga1	q-ai-security-validation	Validate and Sanitize AI System Inputs/Outputs		openai,POST
+tds-2026-01-ga1	q-llm-api-streaming	Implement Streaming LLM Response Handler		openai,POST
+tds-2026-01-ga1	q-json-refactor-server	Refactor JSON for Compression		
+tds-2026-01-ga1	q-broken-json-server	Fix Broken JSON File		canvas
+tds-2026-01-ga1	q-image-compression-dynamic	Compress an image		canvas
+tds-2026-01-ga1	q-unicode-data	Process files with different encodings		
+tds-2026-01-ga1	q-markdown-architecture	Author a deployment architecture markdown		
+tds-2026-01-ga1	q-markdown-unicode-server	Convert Unicode Formatting to Markdown		pyodide,POST
+tds-2026-01-ga1	q-llm-sentiment-analysis	LLM Sentiment Analysis		pyodide,openai,POST
+tds-2026-01-ga1	q-compare-files	Compare files		
+tds-2026-01-ga1	q-calculate-variance	Calculate variance		WebSocket,canvas,vercel
+tds-2026-01-ga2	q-image-compression-dynamic	Compress an image		canvas
+tds-2026-01-ga2	q-git-revert-env	Git Security Fix: Reverting .env Commit		WebSocket,github.com,aipipe,POST
+tds-2026-01-ga2	q-git-time-travel	Git Time Travel: History Investigation		
+tds-2026-01-ga2	q-github-pages	Host your portfolio on GitHub Pages	/proxy/${n}	github.com
+tds-2026-01-ga2	q-github-pages-json-api	Host a JSON Data API on GitHub Pages	/proxy/${g}	
+tds-2026-01-ga2	q-github-action	Create a GitHub Action		github.com
+tds-2026-01-ga2	q-github-action-cache	Create a GitHub Action with dependency caching		github.com
+tds-2026-01-ga2	q-dependabot-config	Configure Dependabot for Security Updates	https://raw.githubusercontent.com/${d}/${r}/HEAD/.github/dependabot.yml	github.com
+tds-2026-01-ga2	q-docker-hub-image	Push an image to Docker Hub	/proxy/${l};/proxy/https://hub.docker.com/v2/auth/token	POST
+tds-2026-01-ga2	q-huggingface-docker	Publish a Docker Space with environment guardrails		
+tds-2026-01-ga2	q-github-codespaces-devcontainer	Configure a Codespace devcontainer	https://api.github.com/repos/${r}/codespaces;https://api.github.com/repos/${r}/contents/.devcontainer/devcontainer.json	github.com,POST
+tds-2026-01-ga2	q-github-gist	Host a file on GitHub Gist	/proxy/${n}	github.com
+tds-2026-01-ga2	q-fastapi	Write a FastAPI server to serve data	${l}?${p.toString()}	
+tds-2026-01-ga2	q-vercel-latency	Deploy a POST analytics endpoint to Vercel		vercel,POST
+tds-2026-01-ga2	q-cloudflare-workers	Cloudflare Workers Serverless Deployment		POST
+tds-2026-01-ga2	q-cloudflared-tunnel	Create a Public Tunnel with cloudflared	/proxy/${r.href}	
+tds-2026-01-ga2	q-localtunnel	Create a localtunnel tunnel	/proxy/${n}	
+tds-2026-01-ga2	q-fastapi-file-validation	Build a FastAPI File Validation Service		POST
+tds-2026-01-ga2	q-google-oauth-fastapi	FastAPI Google OAuth Login Verification		
+tds-2026-01-ga2	q-ollama	Local Ollama Endpoint	${n.replace(/\/$/,	vercel
+tds-2026-01-ga3	q-fifa-world-cup-top4-excel	FIFA World Cup Data Cross-Table Analysis		seedrandom
+tds-2026-01-ga3	q-llm-structured-output	LLM Structured Output - FastAPI Sentiment Analysis		seedrandom,openai,POST
+tds-2026-01-ga3	q-code-interpreter-ai-analysis	Code Interpreter with AI Error Analysis		POST
+tds-2026-01-ga3	q-scheduled-github-actions	Create a Scheduled GitHub Action		github.com
+tds-2026-01-ga3	q-github-actions-badge	GitHub Actions Workflow with Status Badge		github.com
+tds-2026-01-ga3	q-google-dorks	Data Sourcing with Google Dorks		seedrandom
+tds-2026-01-ga3	q-llm-audio-topic-extraction	LLM Audio Processing \u2013 YouTube Topic Timestamp Finder		github.com,POST,audio
+tds-2026-01-ga3	q-cdp-runtime-diagnostics	Browser Runtime Diagnostics using DevTools Instrumentation		seedrandom
+tds-2026-01-ga3	q-pdf-bounding-box	PDF Text Bounding Box Detection		seedrandom
+tds-2026-01-ga3	q-pdf-expense-tracker	AI Expense Tracker \u2013 Gemini Multi-Page PDF Analysis		seedrandom,canvas
+tds-2026-01-ga3	q-video-attendee-extraction	AI Video Attendee Extraction \u2013 Gemini Video API		
+tds-2026-01-ga3	q-function-calling	Function Calling		openai
+tds-2026-01-ga3	q-github-action-playwright	GitHub Action: Scrape Table Sums with Playwright	/proxy/${x}	github.com
+tds-2026-01-ga3	q-playwright-table-server	Sum table values with Playwright		
+tds-2026-01-ga3	q-crawl-html	Count crawled HTML files		
+tds-2026-01-ga3	q-scrape-imdb-movies	Scrape IMDb movies	/proxy/https://www.imdb.com/search/title/?user_rating=${u},${a}	
+tds-2026-01-ga3	q-llm-structured-extraction	Extract Structured Data with Schema Validation		openai,aipipe,POST
+tds-2026-01-ga3	q-clean-up-excel-sales-data	Clean up Excel sales data		openai,POST,audio
+tds-2026-01-ga4	q-excel-operational-metrics	Excel: Operational margin consolidation		
+tds-2026-01-ga4	q-excel-zscore-outlier	Excel: Z-Score Outlier Surveillance		
+tds-2026-01-ga4	q-dbt-customer-analytics	dbt: Customer Analytics Model		
+tds-2026-01-ga4	q-dbt-operations-dashboard	dbt: Operations performance mart		
+tds-2026-01-ga4	q-openrefine-supplier-spend	OpenRefine: Supplier spend consolidation		
+tds-2026-01-ga4	q-json-sensor-rollup	JSON: Sensor roll-up analytics		
+tds-2026-01-ga4	q-json-customer-flatten	JSON: Flatten nested customer orders		
+tds-2026-01-ga4	q-parse-partial-json	Parse partial JSON		seedrandom
+tds-2026-01-ga4	q-copilot-data-transform	GitHub Copilot Data Transformation		
+tds-2026-01-ga4	q-ai-formula-extract-zipcode	Google Sheets: AI Formula to Extract Zip Codes from Noisy Addresses		POST
+tds-2026-01-ga4	q-fastapi-sentiment-batch	FastAPI Batch Sentiment Analysis	${e}	POST
+tds-2026-01-ga4	q-shell-csv-log-parsing	Shell: Parse and aggregate messy CSV transaction logs		
+tds-2026-01-ga4	q-shell-json-extraction	Shell: Extract and flatten nested JSON from multiple files		
+tds-2026-01-ga4	q-shell-text-aggregation	Shell: Deduplicate and aggregate semi-structured address data		
+tds-2026-01-ga4	q-recursive-corrupted-json-server	The Recursive Corrupted JSON Fixer		POST
+tds-2026-01-ga4	q-cross-lingual-entity-disambiguation-server	Cross-Lingual Entity Disambiguation	Content-Type;settings	
+tds-2026-01-ga4	q-llm-hallucination-trap-matrix-server	LLM Hallucination Trap Matrix		seedrandom,duckdb,openai
+tds-2026-01-ga4	q-duckdb-data-preparation	DuckDB: Data Preparation for RetailCo Analytics		canvas,duckdb
+tds-2026-01-ga4	q-image-grayscale-rebuild	Reconstruct and desaturate an image	jigsaw.webp	seedrandom,canvas
+tds-2026-01-ga4	q-audio-transcript-extraction	Extracting Audio and Transcripts		duckdb,POST,audio
+tds-2026-01-ga5	q-embeddings-clustering	Embeddings \u2013 K-Means Clustering on Product Descriptions		seedrandom,openai,POST,audio
+tds-2026-01-ga5	q-multimodal-image-search	Multimodal Embeddings \u2013 CLIP Image Search		seedrandom,canvas,openai
+tds-2026-01-ga5	q-topic-modeling-llm	LLM Topic Modeling \u2014 News Headlines Classification		seedrandom,openai,POST,audio
+tds-2026-01-ga5	q-correlation-excel	Correlation Matrix with Excel Data Analysis ToolPak		seedrandom
+tds-2026-01-ga5	q-regression-excel	Multiple Linear Regression with Excel Data Analysis ToolPak		seedrandom
+tds-2026-01-ga5	q-forecasting-excel	Seasonal Forecasting with Excel FORECAST.ETS		seedrandom
+tds-2026-01-ga5	q-outlier-detection-excel	Outlier Detection with Excel Z-Score Method		
+tds-2026-01-ga5	q-stock-prices-ema	Data Analysis with Python \u2014 21-Day Exponential Moving Average		
+tds-2026-01-ga5	q-geospatial-haversine-correlation	Geospatial Analysis \u2014 Haversine Distance & Correlation in Excel		
+tds-2026-01-ga5	q-geospatial-nearest-warehouse	Geospatial Analysis \u2014 Nearest Warehouse Assignment		
+tds-2026-01-ga5	q-datasette-sales-summary	Datasette: Top City by Delivered Revenue		duckdb
+tds-2026-01-ga5	q-duckdb-monthly-growth	DuckDB: Month with Highest Revenue Growth		duckdb
+tds-2026-01-ga5	q-embedding-outlier	Embeddings: Semantic Outlier Detection		openai
+tds-2026-01-ga5	q-geospatial-python-closest	Python: Multi-Depot Nearest Warehouse Assignment		
+tds-2026-01-ga5	q-geospatial-qgis-gap	QGIS: Largest Voronoi Service Area		duckdb
+tds-2026-01-ga5	q-duckdb-sales-over-time	DuckDB: Sales Over Time		duckdb
+tds-2026-01-ga5	q-llm-image-generation	LLM Image Generation		openai,POST
+tds-2026-01-ga5	q-llm-rag-company-policies	LLM Embeddings \u2014 Local RAG Pipeline with llm CLI		seedrandom,openai
+tds-2026-01-ga5	q-wma-regional-sales	Weighted Moving Average \u2014 Regional Revenue Analysis		seedrandom
+tds-2026-01-ga5	q-server-log-anomaly	Server Log Anomaly Detection \u2014 Identifying API Scrapers		seedrandom,POST
+tds-2026-01-ga5	q-rideshare-geospatial-revenue	Rideshare Geospatial Revenue Analysis \u2014 Peak Hours & Long Trips		duckdb,openai,POST
+tds-2026-01-ga6	q-bug-hunter-property-based-testing	The Bug Hunter (Property-Based Testing)	https://aipipe.org/openai/v1/chat/completions	pyodide,openai,aipipe,POST
+tds-2026-01-ga6	q-binary-eval-rubric	Build a Binary Eval Rubric	https://aipipe.org/openai/v1/chat/completions	duckdb,pyodide,openai,aipipe,POST
+tds-2026-01-p1	q-share-secret-server	Secret Agent Password Exchange		
+tds-2026-01-p1	q-transcribe-numbers-server	Transcribe Spoken Digits	/audiosample?n=${O}&f=${encodeURIComponent(p)}	github.com,POST,audio
+tds-2026-01-p1	q-pr-merge-server	Get a Small Open-Source PR Merged		github.com,pyodide
+tds-2026-01-p2	q-onion-scrape-server	Onion Site Scraping Challenge	/backendVerify	questionData,POST
+tds-2026-01-p2	q-crypto-transfers-server	Blockchains in Practice: The Precision Transfer	/backendVerify	questionData,POST
+tds-2026-01-p2	q-discourse-analysis-server	Discourse Knowledge Base Analysis	/backendVerify	questionData,POST
+tds-2026-01-roe	q-share-token-server	Collaborative Token Exchange	/backendVerify	questionData,POST
+tds-2026-01-roe	q-korean-audio-dataset-server	\u97D3\u56FD\u8A9E\u97F3\u58F0\u30C7\u30FC\u30BF\u30BB\u30C3\u30C8API\u691C\u8A3C	/backendVerify	POST,audio
+tds-2026-01-roe	q-regex-golf-server	Regex Golf Challenge		maze
+tds-2026-01-roe	q-maze-solver-server	Maze Solver with Constraints		canvas,maze
+tds-2026-01-roe	q-cipher-trail-server	Cipher Trail	/backendVerify	POST
+tds-2026-01-roe	q-decode-layered-server	Layered Encoding Challenge	/backendVerify	questionData,POST
+tds-2026-01-roe	q-region-containing-point-server	Region Containing Point	data-cities-regions.json	
+tds-2026-01-roe	q-rename-files-server	Reorganize Files with Shell Commands		
+tds-2026-01-roe	q-python-refactor-server	Refactor Python Code with VS Code		
+tds-2026-01-roe	q-broken-json-server	Fix Broken JSON File		POST
+tds-2026-01-roe	q-cross-lingual-entity-disambiguation-server	Cross-Lingual Entity Disambiguation		
+tds-2026-01-roe	q-trick-question-server	Simple Question		
+tds-2026-01-roe	q-asciirec-server	Record Terminal Session with asciinema		seedrandom
+tds-2026-01-roe	q-fastapi-timeseries-cache	FastAPI Time-Series Analytics with Caching	${v}?${E.toString()};${v}?${g.toString()}	seedrandom,canvas
+tds-2026-01-roe	q-video-attendee-extraction	AI Video Attendee Extraction \u2013 Gemini Video API		
+tds-2026-05-ga1	q-vs-code-version	VS Code Version		
+tds-2026-05-ga1	q-multi-cursor-json	Multi-cursor edits to convert to JSON		
+tds-2026-05-ga1	q-npx-prettier	Run command with npx		
+tds-2026-05-ga1	q-llm-bash	Execute a Bash pipeline using the llm CLI tool	https://aipipe.org/openai/v1/chat/completions	openai,aipipe,POST
+tds-2026-05-ga1	q-rename-files-server	Reorganize Files with Shell Commands		
+tds-2026-05-ga1	q-asciirec-server	Record Terminal Session with asciinema		seedrandom
+tds-2026-05-ga1	q-config-merge-conflicts	Three-Way Configuration Merge: Detect Conflicts		
+tds-2026-05-ga1	q-git-time-travel	Git Time Travel: History Investigation		
+tds-2026-05-ga1	q-github-pages	Host your portfolio on GitHub Pages	/proxy/${d}	github.com
+tds-2026-05-ga1	q-github-action	Create a GitHub Action		github.com
+tds-2026-05-ga1	q-uv-http-post	POST HTTP requests with uv		POST
+tds-2026-05-ga1	q-use-devtools	Use DevTools		
+tds-2026-05-ga1	q-broken-json-server	Fix Broken JSON File		
+tds-2026-05-ga1	q-extract-json-zip	Extract JSON from a ZIP		
+tds-2026-05-ga1	q-markdown-unicode-server	Convert Unicode Formatting to Markdown		POST
+tds-2026-05-ga1	q-generate-schema	Infer SQL Schema from CSVs		
+tds-2026-05-ga1	q-sql-order-average	SQL: Average Order Value		
+tds-2026-05-ga1	q-markdown-architecture	Author a deployment architecture markdown		
+tds-2026-05-ga1	q-prompt-debugging	Debug and Improve a Failing Prompt	https://aipipe.org/openai/v1/chat/completions	openai,aipipe,POST
+tds-2026-05-ga1	q-ai-output-verification	Verify and Fix AI-Generated Code		
+tds-2026-05-ga2	q-fastapi-metrics-cors-server	Deploy a CORS-Aware Metrics API	/backendVerify	seedrandom,vercel,POST
+tds-2026-05-ga2	q-oauth-jwks-verify-server	OAuth 2.0 / OIDC Token Verification Service	/backendVerify	seedrandom,POST
+tds-2026-05-ga2	q-config-precedence-server	Resolve 12-Factor Config Precedence		
+tds-2026-05-ga2	q-compose-redis-tunnel-server	Multi-Container App via Compose, Exposed by Tunnel	/backendVerify	seedrandom,POST
+tds-2026-05-ga2	q-deploy-analytics-platform-server	Deploy a POST Analytics Endpoint		vercel,POST
+tds-2026-05-ga2	q-observability-metrics-server	Production Observability: Metrics, Health & Structured Logs	/backendVerify	POST
+tds-2026-05-ga2	q-ollama-tunnel-llm-server	Expose a Local LLM through a Tunnel		openai,POST
+tds-2026-05-ga2	q-local-llm-structured-server	Local LLM Structured-Output Service	/backendVerify	seedrandom,POST
+tds-2026-05-ga2	q-api-idempotency-pagination-server	API Engineering: Idempotency + Pagination + Rate Limit	${h}${E}	seedrandom,POST
+tds-2026-05-ga2	q-middleware-ratelimit-cors-server	Middleware Stack: Rate-Limit + CORS + Request Context	${h}${g}	
+tds-2026-05-ga3	q-korean-audio-dataset-server	\u97D3\u56FD\u8A9E\u97F3\u58F0\u30C7\u30FC\u30BF\u30BB\u30C3\u30C8API\u691C\u8A3C	/backendVerify	POST,audio
+tds-2026-05-ga3	q-structured-extraction-server	Invoice Intelligence \u2014 Structured Extraction API	/backendVerify	POST
+tds-2026-05-ga3	q-semantic-rank-server	Semantic Search \u2014 Top-K Ranking API	/backendVerify	POST
+tds-2026-05-ga3	q-cot-math-verifier-server	Reliable Reasoning \u2014 Word-Problem Solver API	/backendVerify	POST
+tds-2026-05-ga3	q-proof-of-work-server	Proof-of-Work \u2014 Nonce Hunt	/backendVerify	questionData,POST
+tds-2026-05-ga3	q-context-window-heist-server	Context Window Heist \u2014 Context Engineering	/backendVerify	POST
+tds-2026-05-ga3	q-spin-up-cli-server	Spin Up the CLI \u2014 LLM CLI Tools	/backendVerify	POST
+tds-2026-05-ga3	q-embedding-trap-neighbors-server	Embedding Trapdoors \u2014 Nearest Neighbor Search	/backendVerify	openai,POST,audio
+tds-2026-05-ga4	q-rag-chunking-hybrid-search-server	End-to-End Chunking & Hybrid Retrieval Pipeline	/backendVerify	POST
+tds-2026-05-ga4	q-rag-evaluation-harness-server	RAG Evaluation Harness (RAGAS-style Metrics)	/backendVerify	POST
+tds-2026-05-ga4	q-grounded-answer-api-server	Anti-Hallucination Grounded Answer API with Confidence	/backendVerify	POST
+tds-2026-05-ga4	q-vector-search-rerank-api-server	Production Vector Search API with Re-ranking	/backendVerify	POST
+tds-2026-05-ga4	q-graphrag-pipeline-api-server	GraphRAG Pipeline: Extract \u2192 Index \u2192 Query	/backendVerify	openai,POST
+tds-2026-05-ga4	q-late-chunking-context-retrieval-server	Late Chunking with Contextual Retrieval	/backendVerify	POST
+tds-2026-05-ga4	q-semantic-cache-query-augmentation-server	Semantic Caching and Query Augmentation	/backendVerify	POST
+tds-2026-05-ga4	q-multimodal-embedding-calibration-server	Multimodal Embedding Calibration	/backendVerify	POST
+tds-2026-05-ga4	q-hyde-hypothetical-retrieval-server	HyDE: Hypothetical Document Embeddings for Query Augmentation	/backendVerify	POST
+tds-2026-05-ga4	q-ann-index-recall-latency-server	ANN Index: IVF Recall vs. Latency Tradeoff	/backendVerify	POST
+tds-2026-05-ga4	q-semantic-dedup-numeric-guardrail-server	Semantic Deduplication with Numeric-Fact Guardrails	/backendVerify	POST
+tds-2026-05-ga4	q-context-assembly-lost-middle-server	Context Assembly: Beating Lost-in-the-Middle	/backendVerify	POST
+tds-2026-05-ga4	q-rrf-fusion-server	Reciprocal Rank Fusion by Hand	/backendVerify	POST
+tds-2026-05-ga5	q-spec-driven-correction-server	Spec-Driven Development: The Proration Bug	/backendVerify	POST
+tds-2026-05-ga5	q-agent-tool-guardrail-server	Agent Harness \u2014 Pre-Tool-Call Guardrail Hook	/backendVerify	github.com,POST
+tds-2026-05-ga5	q-skill-safety-audit-server	Skill Safety Audit \u2014 Scanner API	/backendVerify	questionData,POST
+tds-2026-05-ga5	q-agent-budget-loop-guardrail-server	Agent Harness \u2014 Run Budget & Loop Guard	/backendVerify	POST
+tds-2026-05-ga5	q-mcp-server-live-server	Build a Live MCP Server	/backendVerify	POST
+tds-2026-05-ga5	q-lxd-sandbox-live-server	Prove You Contained It	/backendVerify	POST
+tds-2026-05-ga5	q-agent-guardrail-redteam-server	Guardrail Red-Team Round-Trip	/backendVerify	POST
+tds-2026-05-ga5	q-taint-aware-agent-executor-server	Build a Safe AI Mailroom Agent	/backendVerify	github.com,POST
+tds-2026-05-ga5	q-a2a-durable-delegate-server	Build an A2A Invoice Agent	/backendVerify	POST
+tds-2026-05-ga5	q-agent-trace-integrity-server	Build an Observable Incident Agent	/backendVerify	POST
+tds-2026-05-ga6	q-rotated-image-grid-forensics-server	Image forensics: Recover a rotated and mirrored grid	/backendVerify	questionData,duckdb,POST
+tds-2026-05-ga6	q-duckdb-regression-analysis	DuckDB: Multi-Table Linear Regression Analysis with Mixed DateTime Formats		duckdb
+tds-2026-05-ga6	q-playwright-shadow-incident-audit-server	Playwright: Reconcile a paginated shadow-DOM incident audit	/backendVerify	POST
+tds-2026-05-ga6	q-duckdb-json-ledger-reconciliation-server	DuckDB: Reconcile a versioned nested-JSON invoice ledger	/backendVerify	duckdb,POST
+tds-2026-05-ga6	q-politeness-audit-server	Crawl a Static Site Respecting robots.txt	/backendVerify	POST
+tds-2026-05-ga6	q-scrape-books-server	Scrape Books to Scrape by Category and Value	/backendVerify	POST
+tds-2026-05-ga6	q-github-action-playwright	GitHub Action: Scrape Table Sums with Playwright	/proxy/${b}	github.com
+tds-2026-05-ga6	q-playwright-table-server	Sum table values with Playwright		
+tds-2026-05-ga6	q-modem-in-static-server	Decode a Hidden Modem Signal in Audio	/backendVerify	duckdb,POST,audio
+tds-2026-05-p1	q-interview-requirements-audio	AI Problem Discovery: Requirements Interview		audio
+tds-2026-05-p1	q-model-intelligence-diff	Differentiating Model Intelligence		openai
+tds-2026-05-p1	q-gcp-cloud-gcp-cli-server	AI Agent GCS Bucket Setup	/backendVerify	POST
+tds-2026-05-p1	q-gcp-cloud-eval-dataset-server	AI Agent Dataset Upload to GCS	/backendVerify	POST
+tds-2026-05-p1	q-tds-project-telegram-bot	Project 1: Data Analyst Telegram Bot	https://api.github.com/repos/${l}/${d}	github.com
+tds-2026-05-p2	q-case-dth-month-end-server	Case Study 1A \u2014 DTH Month-End Mystery	/backendVerify	POST
+tds-2026-05-p2	q-case-dth-complaints-quiet-server	Case Study 1B \u2014 DTH Complaints Went Quiet	/backendVerify	POST
+tds-2026-05-p2	q-case-solar-smell-test-server	Case Study 2A \u2014 Solar Inverter Smell Test	/backendVerify	POST
+tds-2026-05-p2	q-case-solar-impact-claim-server	Case Study 2B \u2014 Solar 31.6% Impact Claim	/backendVerify	POST
+tds-2026-05-p2	q-case-customs-mismatch-server	Case Study 3A \u2014 Swiss Mismatch Control	/backendVerify	POST
+tds-2026-05-p2	q-case-consumer-qc-queue-server	Case Study 4A \u2014 QC Queue Smell Test	/backendVerify	POST
+tds-2026-05-p2	q-case-customs-preference-server	Case Study 3B \u2014 Is the Irish Preference Claim Supported?	/backendVerify	POST
+tds-2026-05-p2	q-case-consumer-spares-search-server	Case Study 4B \u2014 Spare-Parts Search	/backendVerify	POST
+tds-2026-05-roe	q-streetview-geolocation-server	Street View OSINT: Where Is This?	/backendVerify	questionData,POST
+tds-2026-05-roe	q-donate-marks	Donate Your Marks		
+tds-2026-05-roe	q-donate-audio	Why Did You Donate (Audio)		audio
+tds-2026-05-roe	q-incident-atlas-route-server	tds-2026-05-roe	/backendVerify	questionData,POST
+tds-2026-05-roe	q-unicode-doppelganger-ledger-server	tds-2026-05-roe	/backendVerify	questionData,POST
+tds-2026-05-roe	q-ai-content-detection	Prompt for Detecting AI-Generated Content		
+tds-2026-05-roe	q-unusual-useful-essay-server	The Unusual Useful Essay	/backendVerify	POST,audio
+tds-2026-05-roe	q-initiative-audio	Something You Did On Your Own Initiative (Audio)		github.com,POST,audio
+tds-2026-05-roe	q-external-dataset-insight	Insights from NSS80 Telecom Data	/aiTutorChat;/backendVerify	questionData,aipipe,POST
+tds-2026-09-ga1	q-vs-code-version	VS Code Version	/backendVerify	questionData,POST
+tds-2026-09-ga1	q-llm-yes-no-split	One prompt, two models, two answers	/backendVerify	questionData,github.com,aipipe,POST
+tds-2026-09-ga2	q-termlog-httpbin-server	HTTPBin terminal lab (termlog)	/backendVerify	github.com,POST
+tds-2026-09-ga2	q-model-intelligence-auto-server	Differentiate model intelligence \u2014 automatic evaluation	/backendVerify	seedrandom,aipipe,POST
+tds-2026-09-ga2	q-fastapi-metrics-cors-server	Deploy a CORS-Aware Metrics API	/backendVerify	seedrandom,vercel,POST
+tds-2026-09-ga2	q-oauth-jwks-verify-server	OAuth 2.0 / OIDC Token Verification Service	/backendVerify	seedrandom,POST
+tds-2026-09-ga2	q-config-precedence-server	Resolve 12-Factor Config Precedence		
+tds-2026-09-ga2	q-compose-redis-tunnel-server	Multi-Container App via Compose, Exposed by Tunnel	/backendVerify	seedrandom,POST
+tds-2026-09-ga2	q-deploy-analytics-platform-server	Deploy a POST Analytics Endpoint		vercel,POST
+tds-2026-09-ga2	q-observability-metrics-server	Production Observability: Metrics, Health & Structured Logs	/backendVerify	POST
+tds-2026-09-ga2	q-ollama-tunnel-llm-server	Expose a Local LLM through a Tunnel		openai,POST
+tds-2026-09-ga2	q-local-llm-structured-server	Local LLM Structured-Output Service	/backendVerify	seedrandom,POST
+tds-2026-09-ga2	q-api-idempotency-pagination-server	API Engineering: Idempotency + Pagination + Rate Limit	${h}${T}	seedrandom,POST
+tds-2026-09-ga2	q-middleware-ratelimit-cors-server	Middleware Stack: Rate-Limit + CORS + Request Context	${h}${f}	
+tds-2026-09-ga2	q-ollama-stream-reassembly-server	Recover a fragmented LLM stream	/backendVerify	POST
+tds-2026-09-ga2	q-docker-build-cache-server	Diagnose Docker build cache misses	/backendVerify	POST
+tds-2026-09-ga2	q-termlog-ollama-modelfile-server	Create a custom Ollama model (termlog)	/backendVerify	github.com,POST
+tds-2026-09-ga3	q-guess-number-server	Guess your number	/backendVerify	POST
+tds-2026-09-ga3	q-a2a-durable-delegate-server-v2	A2A Invoice Agent: decide and act safely	/backendVerify	POST
+tds-2026-09-ga3	q-taint-aware-agent-executor-server-v2	Safe AI Mailroom: check authority before acting	/backendVerify	github.com,POST
+tds-2026-09-ga3	q-agent-trace-integrity-server-v2	Observable Incident Triage: diagnose before acting	/backendVerify	POST
+tds-2026-09-ga3	q-trading-humans-only	Trading game: Humans Only	./questionData?${d};/backendVerify	questionData,POST
+tds-2026-09-ga3	q-3d-face-model	Reconstruct a famous face in 3D	./faceReviewReceipt;./questionData?${d};./questionData?${new URLSearchParams({email:a.email,quizSign:a.quizSign||	questionData,POST
+tds-2026-09-ga3	q-face-morph-video	Morph two faces into a video	./questionData?${d}	questionData
+tds-2026-09-ga3	q-face-morph-rank	Which faces are easiest to morph?	./questionData?${d}	questionData
+tds-2026-09-ga4	q-ga4-face-peer-review-server	Review classmates' GA3 faces (24 comparisons)	${z}/realtime/api/schedule?game=food-court;./questionData?${d};./questionData?${g};/backendVerify	questionData,POST
+tds-2026-09-ga4	q-time-use-charts	Time Use Charts: make a data poster with your team, live (45 minutes)	${U}/realtime/api/schedule?game=time-use-charts;./questionData?${g};/backendVerify	questionData,POST
+tds-2026-09-ga4	q-roe-ideas	Invent an ROE question		
+tds-2026-09-ga5	q-rag-colosseum-server	RAG Colosseum: 20-Probe Deployment Gauntlet (50-Passage Knowledge Base)	/backendVerify	seedrandom,openai,POST
+tds-2026-09-ga5	q-ollama-faiss-rank-correlation-server	Dual Embedding Alignment: Ollama, FAISS, and Rank Correlation	/backendVerify	POST
+tds-2026-09-ga5	q-ball-tracker-server	Track the red ball	/backendVerify	questionData,canvas,POST
+tds-2026-09-ga5	q-harness-safety-router-server	Harness Engineering: Contextual Safety and Model Routing	/backendVerify	POST
+tds-2026-09-ga5	q-time-use-review-server	Time Use Charts: which data story would you share?	./questionData?;/backendVerify	questionData,POST
+tds-2026-09-p1	q-prediction-aipipe-server	Predict AI Pipe usage: 2\u20138 November 2026	./questionData?${d};/backendVerify	questionData,aipipe,POST
+tds-2026-09-p1	q-audio-tds-human-exchange	TDS Human Exchange: Offer something useful	./questionData?${d};/backendVerify	questionData,POST,audio
+tds-2026-09-p1	q-motion-air-ink	Motion games: Air Ink character drawing	./questionData?${d};/backendVerify	questionData,canvas,POST
+tds-2026-09-p1	q-trading-missing-invoice	Trading game: Reconcile the Missing Invoice	./questionData?${d};/backendVerify	questionData,POST
+tds-2026-09-p1	q-face-expressions	Capture 10 facial expressions (preparation for the next task)		
+tds-2026-09-p1	q-trading-human-exchange-r1	Trading game: Human Exchange, Round 1	./questionData?${d};/backendVerify	questionData,POST,audio
+tds-2026-09-p1	q-trading-picture-story	Trading game: Picture Stories	./questionData?${d};/backendVerify	questionData,POST
+tds-2026-09-p1	q-face-expression-classifier	Train a face-expression classifier (10 bonus marks later)	/backendVerify;/face-expression-dataset?${new URLSearchParams({email:t.email})}	POST
+tds-2026-09-p1	q-air-ink-classifier	Invisible Ink: read phone writing (10 bonus marks later)	./questionData?${d};/backendVerify	questionData,POST

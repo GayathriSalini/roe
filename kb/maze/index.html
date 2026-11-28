@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ROE Maze · TDS</title>
+  <meta name="description" content="Explore a shared office building, answer tasks, and get a signed result for the exam.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101826'/%3E%3Cpath d='M6 6h20v20H6z' fill='none' stroke='%23ffb000' stroke-width='3'/%3E%3Cpath d='M6 16h10v10' fill='none' stroke='%2337d67a' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./maze.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="./" aria-label="ROE Maze home"><span class="sign" aria-hidden="true">⌁</span> ROE&nbsp;Maze</a>
+    <span id="world-title" class="world-title"></span>
+    <span class="spacer"></span>
+    <span id="clock" class="clock" hidden title="Your time left. The maze also closes at a fixed time." aria-live="off"></span>
+    <span id="marks" class="marks" hidden title="Your marks so far. Some answers are marked after the exam.">0 marks</span>
+    <button id="radio-btn" class="btn chip radio" hidden>♪ Radio</button>
+    <button id="receipt-btn" class="btn exit" hidden title="A signed result to paste in the exam (key R)">Get my result</button>
+    <button id="help-btn" class="btn icon" aria-label="Help and keyboard shortcuts (?)" title="Help (?)">?</button>
+    <button id="theme-btn" class="btn icon" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </header>
+
+  <main id="signin" class="screen card-screen" hidden>
+    <section class="card rise">
+      <h1>ROE Maze</h1>
+      <p>To enter the maze, go to your exam page. Select the Open the maze button there. That link signs you in.</p>
+      <p id="signin-error" class="error" role="alert"></p>
+      <form id="practice-form" hidden>
+        <h2>Local practice</h2>
+        <label>Email <input id="practice-email" type="email" required placeholder="you@example.com" autocomplete="email"></label>
+        <label>Maze <select id="practice-question"><option value="q-maze-practice">Practice mazes</option><option value="q-maze-roe">ROE maze</option></select></label>
+        <button class="btn go" type="submit">Sign in</button>
+      </form>
+    </section>
+  </main>
+
+  <main id="worlds" class="screen card-screen" hidden>
+    <section class="card rise">
+      <h1>Choose a maze</h1>
+      <p class="muted">Your 45 minutes start when you first enter a maze. You can leave and come back, but the clock does not stop.</p>
+      <ul id="world-list" class="world-list"></ul>
+    </section>
+  </main>
+
+  <main id="game" class="screen game" hidden>
+    <section class="map-wrap" aria-label="Map">
+      <canvas id="map" tabindex="0" aria-label="Map. Use the arrow keys or W A S D to move. Select a place you have seen to walk there."></canvas>
+      <div class="hud">
+        <span id="where" class="where"></span>
+        <span class="hud-tools">
+          <button class="btn chip" id="zoom-out" aria-label="Zoom out" title="Zoom out (-)">−</button>
+          <button class="btn chip" id="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+          <button class="btn chip" id="heat-btn" aria-pressed="false" title="Show how many people are in each room (H)">Crowds</button>
+        </span>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div class="dpad" aria-label="Move">
+        <button data-d="n" aria-label="North">▲</button><button data-d="w" aria-label="West">◀</button><button data-d="e" aria-label="East">▶</button><button data-d="s" aria-label="South">▼</button>
+      </div>
+    </section>
+    <aside class="panel">
+      <nav class="tabs" role="tablist" aria-label="Panels">
+        <button role="tab" data-tab="here" aria-selected="true">Here <kbd>1</kbd></button>
+        <button role="tab" data-tab="tasks">Tasks <kbd>2</kbd></button>
+        <button role="tab" data-tab="bag">Bag <kbd>3</kbd></button>
+        <button role="tab" data-tab="talk">Talk <kbd>4</kbd><span id="talk-dot" class="dot" hidden></span></button>
+        <button role="tab" data-tab="board">Board <kbd>5</kbd></button>
+      </nav>
+      <section id="tab-here" class="tabpanel" role="tabpanel"></section>
+      <section id="tab-tasks" class="tabpanel" role="tabpanel" hidden></section>
+      <section id="tab-bag" class="tabpanel" role="tabpanel" hidden></section>
+      <section id="tab-talk" class="tabpanel" role="tabpanel" hidden></section>
+      <section id="tab-board" class="tabpanel" role="tabpanel" hidden></section>
+      <ol id="log" class="log" aria-live="polite" aria-label="What happened"></ol>
+    </aside>
+  </main>
+
+  <dialog id="receipt-dialog" closedby="any">
+    <h2>Your result</h2>
+    <p id="receipt-status"></p>
+    <textarea id="receipt-text" rows="6" readonly spellcheck="false" aria-label="Signed result"></textarea>
+    <div class="row"><button class="btn go" id="receipt-copy">Copy</button><button class="btn" id="receipt-refresh">Refresh</button><button class="btn" commandfor="receipt-dialog" command="close">Close</button></div>
+    <table id="receipt-table" class="table"></table>
+  </dialog>
+
+  <dialog id="help-dialog" closedby="any">
+    <h2>How the maze works</h2>
+    <ul>
+      <li><b>Goal.</b> Find tasks in the building and answer them. Each correct answer gives marks. The tasks never run out: when you solve a task, the next level appears at the same place, with new and harder numbers. Only time ends the game. Each level pays a little less, the next level opens after a short wait, and each kind of task gives at most 3 times its first level's marks. So a new kind of task is worth more than another level.</li>
+      <li><b>Time.</b> You have about 45 minutes from when you enter. The clock is at the top. It does not stop if you close the page.</li>
+      <li><b>Move.</b> Use the arrow keys or W, A, S, D. Or select a place on the map that you have seen: you walk there.</li>
+      <li><b>Map.</b> You can see about 5 squares around you. Walls block your view. Places you have seen stay on the map, but darker.</li>
+      <li><b>Signs on the map.</b> <span class="g">?</span> is a task. <span class="g">$</span> is a gift. <span class="g">%</span> is a dice table. <span class="g">♥</span> is a donation box. <span class="g">♪</span> is the jukebox. <span class="g">◉</span> is the observatory console. <span class="g">!</span> is a trap you found. A green tick means done.</li>
+      <li><b>Locked doors (amber ⚿).</b> You need a key. Keys come from boxes of gifts, from other students, from donation boxes, and from the Locksmith task (a sure way). When you have the key, walk into the door. In your Bag, select Where? to find the door.</li>
+      <li><b>Observatory.</b> The console shows readings. Some are not on the screen: look in the page, the browser console and the network (developer tools, F12). The debrief room asks about them. When you enter it, the observatory closes behind you. You cannot go back.</li>
+      <li><b>Radio.</b> One song plays for everyone in the maze. Select ♪ Radio at the top to listen. Pick songs at the jukebox in the Radio Room.</li>
+      <li><b>Tasks.</b> Walk onto a task to read it. Each student gets different numbers, so you cannot copy answers. You can share maps and tips.</li>
+      <li><b>Traps.</b> A meeting trap takes 1 minute from your time and stops you for a few seconds. You do not need to do anything: wait, then walk on. A revolving door moves you to another place.</li>
+      <li><b>Gifts and items.</b> Gifts give you items, such as extra time or a hint. Items are in your Bag. You can come back for a gift later. Give spare items to a student near you, or leave them in a donation box.</li>
+      <li><b>Team doors (red ⇆).</b> Some doors open only when 2, 3 or 4 people stand on the red squares next to them and each selects Ready. You stay ready while you stand on your square, so you do not need to select it at the same time. A green square is ready.</li>
+      <li><b>Talk and trade.</b> You can talk and swap items only in cafeterias, common rooms and the Radio Room, and next to team doors. You can leave notes anywhere. Notes can be wrong. If a note helps you, select Helpful.</li>
+      <li><b>Sign in again.</b> Before you take a gift, trade, bet or push a team door, we may ask you to sign in with Google again. This shows that a person, not a program, is acting.</li>
+      <li><b>Your result.</b> The maze keeps your marks. In the exam, select <b>Get my result from the maze</b>, then Check and Save. You can also select <b>Get my result</b> here and paste it. Do this again at the end of your time.</li>
+    </ul>
+    <p class="muted">Keys: <kbd>1</kbd>–<kbd>5</kbd> panels · <kbd>E</kbd> look at the task here · <kbd>N</kbd> note · <kbd>T</kbd> talk · <kbd>R</kbd> result · <kbd>H</kbd> show crowds · <kbd>+</kbd>/<kbd>−</kbd> zoom · <kbd>Esc</kbd> stop walking</p>
+    <div class="row"><button class="btn" commandfor="help-dialog" command="close">Close</button></div>
+  </dialog>
+
+  <div id="radio-player" aria-hidden="true" style="position:fixed;left:-20px;top:0;width:1px;height:1px;overflow:hidden"></div>
+  <script type="module" src="./maze.js"></script>
+</body>
+</html>
