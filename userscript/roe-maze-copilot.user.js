@@ -218,6 +218,10 @@
 
   function isWalkable(S, x, y) {
     if (!S?.map || x < 0 || y < 0 || x >= S.W || y >= S.H) return false;
+    // Never path INTO the debrief room: entering it closes the observatory for good (Explore All walked in on
+    // practice-labs and lost the observatory). Once inside, its own squares are walkable so you can reach the lift.
+    const dr = regionAt(S, x, y);
+    if (dr && /debrief/i.test(dr.name) && !/debrief/i.test(regionAt(S, S.me.x, S.me.y)?.name || '')) return false;
     const c = tileCode(S, x, y);
     if (CP.learnedWalkableCodes.has(c)) return true;
     if (c === CODE.KEY) {
