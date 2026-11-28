@@ -1,0 +1,6 @@
+- [ROE maze runbook](roe-maze-runbook.md) — START HERE for the real/simulated maze: boot.js, harvestStart, agents, harvestAnswer, auto-submit, levels, result
+- [ROE maze forecast lab](roe-maze-forecast-lab.md) — food-stall forecast recipe: log-attendance(+weather) model, LOO pick, free check, ask before submit
+- [ROE maze puzzle table](roe-maze-puzzle-table.md) — jigsaw: paste kb/jigsaw_solver.js → solveJigsaw → drawCandidates → placeLayout; sky-on-top orientation; tested P1+P2
+- [ROE maze automation](roe-maze-automation.md) — window.maze={S,cmd}; kb/maze/explore.js frontier explorer + mazeTasks(); fog is server-side
+- [Use user's open Brave tab](roe-browser-tab-access.md) — never open a new tab; user adds their tab to Claude's group, keep the blank tab open
+- [ROE maze stream lab](roe-maze-stream-lab.md) — stream API client: curl UA (403 otherwise), unwrap body, live coupons differ from sandbox
