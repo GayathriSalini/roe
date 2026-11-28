@@ -8,8 +8,8 @@ metadata:
   modified: 2026-11-28T18:03:20.121Z
 ---
 
-Real ROE maze: 2026-11-29 (practice-v4 sandbox open till 29 Nov 12:00 for a dry run). Kit is on local branch
-`copilot-handoff-soft-traps` in /home/faraday/PWD/roe (not pushed: no GitHub creds). Details: [[roe-maze-automation]].
+Real ROE maze: 2026-11-29. Kit is on `main` of GayathriSalini/roe (user merges+pushes; Claude has no GitHub creds) in
+/home/faraday/PWD/roe; memory snapshot in kb/claude-memory/. Details: [[roe-maze-automation]].
 
 1. User opens the maze from the exam page and adds the tab to Claude's tab group (keep the blank tab). See [[roe-browser-tab-access]].
 2. Paste `kb/maze/boot.js` (whole file) with javascript_tool -> loads patched co-pilot panel + harvester. Check it returns copilot:true.
