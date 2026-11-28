@@ -1412,11 +1412,14 @@
       for (const dir of DIRS) {
         const nx = x + dir.dx, ny = y + dir.dy;
         if (!isWalkable(S, nx, ny)) continue;
-        const hardTrap = isTrapHazard(S, nx, ny);
+        // Known "!" traps are hard-blocked; squares that only have a warning NOTE are soft (cost 40). Hard-blocking
+        // noted squares cut whole corridors in the practice maze -> "Could not reach ... safely" for reachable tasks.
+        const hardTrap = isConfirmedTrap(S, nx, ny);
+        const notedTrap = !hardTrap && hasTrapWarningNote(S, nx, ny);
         if (strictAvoidTraps && hardTrap) continue;
 
         const nk = keyOf(nx, ny);
-        const stepCost = hardTrap ? 500 : 1;
+        const stepCost = hardTrap ? 500 : notedTrap ? 40 : 1;
         const nd = d + stepCost;
         if (nd < (dist.get(nk) ?? Infinity)) {
           dist.set(nk, nd);
@@ -1502,7 +1505,7 @@
     while (Date.now() - start < timeoutMs) {
       if (isRunCancelled(runKind, runId)) return 'cancelled';
       if (remainingPath.length > 1) {
-        const aheadHazard = remainingPath.some((p) => (p.x !== S.me.x || p.y !== S.me.y) && isTrapHazard(S, p.x, p.y));
+        const aheadHazard = remainingPath.some((p) => (p.x !== S.me.x || p.y !== S.me.y) && isConfirmedTrap(S, p.x, p.y));
         if (aheadHazard) {
           try { await getMaze().cmd({ t: 'stop' }); } catch (_) {}
           return 'reroute';
@@ -2092,7 +2095,9 @@
     const title = spot.title || target.title;
     const hold = (ms = 60000) => ag.holdUntil.set(spot.id, Date.now() + ms);
     const needs = (why) => {
-      ag.needsYou.set(spot.id, { title, why, at: new Date().toLocaleTimeString() });
+      // x/y + any pre-computed answer travel to the manual tab (hand-off, see 7c)
+      const answer = CP.lastSolve?.spotId === spot.id ? (CP.lastSolve.answer || '') : '';
+      ag.needsYou.set(spot.id, { title, why, at: new Date().toLocaleTimeString(), x: spot.x ?? target.x, y: spot.y ?? target.y, answer });
       agentLog(`Needs you: "${title}" — ${why}`);
     };
 
@@ -2217,7 +2222,8 @@
   //  - tiles seen by the other tab count as known here (pathing + Explore All + drawn on the overlay)
   //  - tasks finished in the other tab are finished here too
   //  - a task the other tab is on is claimed, so the agent skips it automatically
-  const SYNC = { id: Math.random().toString(36).slice(2, 8), ch: null, peers: new Map(), tiles: new Map(), sent: new Map(), helloSent: false, last: 0 };
+  // handoff: "Needs you" tasks from the agent tab, shown (and optionally auto-opened) in the manual tab
+  const SYNC = { id: Math.random().toString(36).slice(2, 8), ch: null, peers: new Map(), tiles: new Map(), sent: new Map(), helloSent: false, last: 0, handoff: new Map(), autoOpen: true, lastKey: 0, opening: false };
 
   function tileCode(S, x, y) {
     const i = y * S.W + x;
@@ -2236,6 +2242,40 @@
     for (const id of msg.done || []) if (!CP.agent.reopened.has(id)) CP.completedTaskIds.add(id);
     for (const k of msg.traps || []) CP.confirmedTraps.add(k);
     for (const [i, c] of msg.tiles || []) SYNC.tiles.set(i, c);
+    if (msg.role === 'agent' && !CP.agent.running) {
+      const live = new Set();
+      for (const n of msg.needs || []) {
+        live.add(n.id);
+        if (CP.completedTaskIds.has(n.id) || SYNC.handoff.has(n.id)) continue;
+        SYNC.handoff.set(n.id, n);
+        setToast(`Agent tab needs you: "${n.title}" (${n.x},${n.y}) — see 🤖 tab`);
+        if (CP.hudTab === 'agent') renderHUD();
+      }
+      for (const id of [...SYNC.handoff.keys()]) if (!live.has(id) || CP.completedTaskIds.has(id)) SYNC.handoff.delete(id);
+    }
+  }
+
+  // Manual tab: walk to a handed-off task and pre-fill the agent's answer (you still click Check yourself).
+  async function openHandoff(n) {
+    if (!n || SYNC.opening) return;
+    SYNC.opening = true;
+    try {
+      const ok = await navigateToGoal(n.x, n.y, n.title);
+      if (ok && n.answer) { await sleep(500); fillAnswerInput(n.answer); setToast(`At "${n.title}". Agent's answer filled in: ${n.answer} — check it, then click Check.`); }
+      else if (ok) setToast(`At "${n.title}". The agent had no answer: ${n.why}`);
+    } finally { SYNC.opening = false; }
+  }
+
+  // Auto-open: only in a tab without the agent, when you are idle (no key for 15 s, not walking, not on an open task).
+  function maybeAutoOpenHandoff() {
+    const S = getS();
+    if (!SYNC.autoOpen || CP.agent.running || SYNC.opening || CP.navigating || CP.exploring || !S?.me) return;
+    if (Date.now() - SYNC.lastKey < 15000) return;
+    if (S.here?.type === 'challenge' && !isTaskFinished(S, S.here)) return;
+    const open = [...SYNC.handoff.values()].filter((n) => !CP.completedTaskIds.has(n.id));
+    if (!open.length) return;
+    open.sort((a, b) => (Math.abs(a.x - S.me.x) + Math.abs(a.y - S.me.y)) - (Math.abs(b.x - S.me.x) + Math.abs(b.y - S.me.y)));
+    openHandoff(open[0]);
   }
 
   function syncInit() {
@@ -2261,6 +2301,7 @@
       pos: { x: S.me.x, y: S.me.y }, total: S.total ?? 0,
       claim: CP.agent.running ? (CP.agent.current || null) : (here?.type === 'challenge' ? here.id : null),
       done: [...CP.completedTaskIds], traps: [...CP.confirmedTraps], tiles,
+      needs: CP.agent.running ? [...CP.agent.needsYou].filter(([id]) => !CP.completedTaskIds.has(id)).map(([id, n]) => ({ id, ...n })) : [],
     });
   }
 
@@ -2504,6 +2545,7 @@
     window.addEventListener('mouseup', () => { drag = false; });
 
     window.addEventListener('keydown', (e) => {
+      SYNC.lastKey = Date.now(); // you are active: hand-off auto-open waits 15 s
       if (e.altKey && e.key.toLowerCase() === 'm') {
         hud.style.display = hud.style.display === 'none' ? 'block' : 'none';
       } else if ((CP.exploring || CP.navigating) && !e.target.closest('input, textarea, select') && ['Escape', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D'].includes(e.key)) {
@@ -2553,7 +2595,7 @@
     }
     if (!CP.minimized) renderStatsAndPerks();
     updateAgentLive();
-    if (Date.now() - SYNC.last > 2000) { SYNC.last = Date.now(); syncSend(); }
+    if (Date.now() - SYNC.last > 2000) { SYNC.last = Date.now(); syncSend(); maybeAutoOpenHandoff(); }
   }
 
   function renderStatsAndPerks() {
@@ -2673,9 +2715,19 @@
         ${mine.length ? `<div style="margin-top:4px;font-size:10px;color:#94a3b8;">Yours (agent skips): ${mine.map((id, i) => `<button data-ag-undo="${i}" style="padding:1px 5px;background:#334155;color:#e2e8f0;border:none;border-radius:4px;cursor:pointer;font-size:10px;">${esc(id.slice(0, 14))} ✕</button>`).join(' ')}</div>` : ''}
         ${needs.length ? `<div style="margin-top:6px;font-size:10px;color:#fbbf24;"><b>Needs you (${needs.length}):</b></div>
           ${needs.slice(0, 6).map(([id, n], i) => `<div style="font-size:10px;margin:2px 0;color:#e2e8f0;"><b>${esc(n.title)}</b> — ${esc(n.why)} <button data-ag-retry="${i}" style="padding:1px 5px;background:#334155;color:#e2e8f0;border:none;border-radius:4px;cursor:pointer;font-size:10px;">retry</button></div>`).join('')}` : ''}
+        ${!ag.running ? (() => {
+          const hand = [...SYNC.handoff.values()].filter((n) => !CP.completedTaskIds.has(n.id));
+          return `<div style="margin-top:6px;font-size:10px;color:#fb923c;"><b>From the agent tab (${hand.length}):</b>
+            <label style="float:right;color:#94a3b8;cursor:pointer;"><input type="checkbox" id="cp-ho-auto" ${SYNC.autoOpen ? 'checked' : ''}> Auto-open when idle</label></div>
+            ${hand.length ? hand.slice(0, 8).map((n, i) => `<div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;margin:2px 0;color:#e2e8f0;"><span style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(n.why)}"><b>${esc(n.title)}</b> (${n.x},${n.y})${n.answer ? ` · ans: ${esc(String(n.answer).slice(0, 24))}` : ''}</span><button data-ho-go="${i}" style="padding:1px 6px;background:#ea580c;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:10px;">Go</button></div>`).join('')
+              : '<div style="font-size:10px;color:#94a3b8;">Nothing handed over yet. Run the agent in your other maze tab.</div>'}`;
+        })() : ''}
         <div id="cp-ag-log" style="margin-top:6px;max-height:110px;overflow-y:auto;font-size:10px;line-height:1.4;color:#cbd5e1;background:#0f172a;border:1px solid #1e293b;border-radius:6px;padding:6px;"></div>
       `;
       const on = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+      { const hand = [...SYNC.handoff.values()].filter((n) => !CP.completedTaskIds.has(n.id));
+        box.querySelectorAll('[data-ho-go]').forEach((b) => { b.onclick = () => openHandoff(hand[Number(b.dataset.hoGo)]); });
+        const cb = document.getElementById('cp-ho-auto'); if (cb) cb.onchange = (e) => { SYNC.autoOpen = e.target.checked; }; }
       on('cp-ag-start', startAgent);
       on('cp-ag-pause', () => pauseAgent('Paused by you.'));
       on('cp-ag-resume', resumeAgent);
