@@ -47,24 +47,33 @@ await (async () => {
       a.href = H.links[id]; a.target = "_blank"; a.rel = "noopener"; a.id = `__hl_${id}`;
       a.textContent = `${H.opened?.has(id) ? "✓ " : ""}Open: ${r?.title || id} (${r?.marks ?? "?"}m${r?.lab ? ", lab" : ", code"})`;
       a.onclick = () => { (H.opened ??= new Set()).add(id); setTimeout(renderLinks, 50); };
-      Object.assign(a.style, { background: H.opened?.has(id) ? "#475569" : "#ea580c", color: "#fff", padding: "4px 8px", borderRadius: "4px", textDecoration: "none" });
-      box.append(a);
+      Object.assign(a.style, { background: H.opened?.has(id) ? "#475569" : "#ea580c", color: "#fff", padding: "4px 8px", borderRadius: "4px", textDecoration: "none", flex: "1" });
+      // Go: walk to the task (hand in a code, see the next level, re-open). Pauses the auto-submitter while walking.
+      const go = document.createElement("button");
+      go.textContent = "Go"; go.title = "Walk to this task";
+      Object.assign(go.style, { background: "#0284c7", color: "#fff", border: "none", borderRadius: "4px", padding: "4px 10px", cursor: "pointer", fontWeight: "700" });
+      go.onclick = async () => {
+        if (!r?.at) return;
+        go.textContent = "…"; H.inspecting = true;
+        try { const ok = await C().navigateToGoal(r.at[0], r.at[1], r.title); go.textContent = ok ? "✓" : "✗"; }
+        finally { H.inspecting = false; setTimeout(() => { go.textContent = "Go"; }, 2500); }
+      };
+      const row = document.createElement("div");
+      Object.assign(row.style, { display: "flex", gap: "5px", alignItems: "stretch" });
+      row.append(a, go); box.append(row);
     }
   }
   window.harvestRenderLinks = renderLinks;
 
   // Forensics desk asks about what you saw ("room entered just before X", "the whiteboard in Lab 3 said ...", counts of
   // rooms). The page log (#log) has those lines but only keeps the last ~80, so keep every new line with its number.
-  H.events ??= [];
-  clearInterval(H._logWatch);
-  H._logWatch = setInterval(() => {
-    for (const li of document.querySelectorAll("#log li")) {
-      const t = li.textContent.trim(), m = /^(\d+)\.\s*(.*)$/.exec(t), n = m ? +m[1] : null, text = m ? m[2] : t;
-      if (n !== null && n <= (H.lastLogN ?? 0)) continue;
-      if (n !== null) H.lastLogN = n;
-      H.events.push({ n, at: new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata" }), text });
-    }
-  }, 1000);
+  // #log numbers lines with a CSS counter (not in the text) and trims to ~80 lines: seed once, then observe additions.
+  if (!H.events) {
+    H.events = [...document.querySelectorAll("#log li")].map((li, i) => ({ n: i + 1, at: null, text: li.textContent.trim() }));
+    H._logObs = new MutationObserver((ms) => { for (const m of ms) for (const nd of m.addedNodes) if (nd.nodeName === "LI")
+      H.events.push({ n: H.events.length + 1, at: new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata" }), text: nd.textContent.trim() }); });
+    const logEl = document.querySelector("#log"); if (logEl) H._logObs.observe(logEl, { childList: true, subtree: true });
+  }
   // Lines a forensics agent needs: room entries in order, signs/screens/whiteboards, announcements.
   window.harvestForensics = () => H.events.filter((e) => /You enter|says|screen|whiteboard|sign|Announcement|lost and found|code/i.test(e.text)).map((e) => `${e.at} ${e.text}`);
 
