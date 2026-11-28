@@ -1806,6 +1806,41 @@
     renderHUD();
   }
 
+  // ── New-tab task collector ────────────────────────────────────────────────
+  // Tasks whose map object has kind 'x' open in a new tab (labs like Food stall, Puzzle table, ...). The server only
+  // hands out the link while you stand on the task ("not_here" otherwise) and browsers block window.open without a click,
+  // so while exploring we detour onto each nearby 'x' task, ask for its link, and list it in the Nav tab as a plain
+  // <a target=_blank> you click later. Links carry your personal ticket (labs: ~2 h): never paste them anywhere.
+  const LINKS = { got: new Map(), failed: new Set() }; // id -> { title, url, lab, at }
+  function nextExternalTask(S, maxSteps = 60) {
+    const cands = [...S.objs.values()].filter((o) => o.type === 'challenge' && o.kind === 'x' && !LINKS.got.has(o.id) && !LINKS.failed.has(o.id) && !isTaskFinished(S, o));
+    if (!cands.length) return null;
+    const { dist, prev } = runDijkstra(S, S.me, { strictAvoidTraps: true });
+    const startKey = keyOf(S.me.x, S.me.y);
+    let best = null;
+    for (const o of cands) { const d = dist.get(keyOf(o.x, o.y)); if (d !== undefined && d <= maxSteps && (!best || d < best.d)) best = { o, d }; }
+    if (!best) return null;
+    return { o: best.o, path: buildPath(prev, startKey, keyOf(best.o.x, best.o.y)) };
+  }
+  async function collectExternalLink(S, ext, runId) {
+    const { o, path } = ext;
+    if (path && path.length > 1) {
+      const st = await travelAlongPath(path, o.title, runId, { runKind: 'explore' });
+      if (st !== 'arrived') return st;
+    }
+    await sleep(500);
+    if (S.me.x !== o.x || S.me.y !== o.y) return 'reroute';
+    const here = S.here;
+    if (!here?.verbs?.includes('link')) { LINKS.failed.add(o.id); return 'arrived'; }
+    try {
+      const r = await getMaze().cmd({ t: 'link', spot: here.id || o.id });
+      LINKS.got.set(o.id, { title: here.title || o.title, url: new URL(r.url, location.origin).href, lab: here.lab || null, at: new Date().toLocaleTimeString() });
+      setToast(`Collected new-tab task "${here.title || o.title}" — Nav tab → Open when you are ready.`);
+      if (CP.hudTab === 'nav') renderHUD();
+    } catch (e) { LINKS.failed.add(o.id); setToast(`Could not get link for "${o.title}": ${e.message || e}`); }
+    return 'arrived';
+  }
+
   async function startExploring() {
     const S = getS();
     if (!S?.me || !S?.map) return setToast('Enter a maze first.');
@@ -1836,6 +1871,13 @@
               return;
             }
           }
+        }
+
+        const ext = nextExternalTask(S);
+        if (ext) {
+          try { await collectExternalLink(S, ext, runId); }
+          catch (err) { LINKS.failed.add(ext.o.id); }
+          continue;
         }
 
         const target = findBestTarget(S, 'frontier');
@@ -2679,6 +2721,8 @@
           <button id="cp-copy-task" style="padding:6px 4px;background:#334155;color:#e2e8f0;border:none;border-radius:6px;cursor:pointer;font-weight:700;">Copy Task</button>
           <button id="cp-copy-res" style="padding:6px 4px;background:#d97706;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700;">Copy Result</button>
         </div>
+        <div style="margin-top:6px;font-size:10px;color:#fb923c;"><b>New-tab tasks collected (${LINKS.got.size}):</b> <span style="color:#94a3b8;">click Open, solve there${[...LINKS.got.values()].some((l) => !l.lab) ? '; non-lab tasks give a code to hand in at the task' : ''}</span></div>
+        ${[...LINKS.got.values()].map((l) => `<div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;margin:2px 0;"><span><b>${esc(l.title)}</b>${l.lab ? ` · lab ${esc(l.lab)}` : ' · hand in code'} · ${l.at}</span><a href="${esc(l.url)}" target="_blank" rel="noopener" style="padding:1px 8px;background:#ea580c;color:#fff;border-radius:4px;text-decoration:none;font-weight:700;">Open</a></div>`).join('')}
       `;
 
       const goMode = async (mode) => {
