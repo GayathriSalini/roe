@@ -1,34 +1,53 @@
-# ROE copilot (TDS, 29 Nov)
+# ROE agent (TDS, Sep 2026 ROE: the maze)
 
-Human-gated: it analyses, suggests, runs tools when you say `y`, and drafts. It never submits/saves/approves.
+## What this is, in simple words
+The TDS exam on 29 Nov 2026 was a shared maze game plus four short camera/microphone games. AI, code and agents were allowed.
+This repo is the toolkit built to get ready for it. It has three parts:
 
-## Setup
-    cd roe-agent && source .venv/bin/activate     # deps already installed
-    pytest -q                                      # 8 tests
-    python copilot.py                              # paste a question, end with a line "."
+1. **A knowledge base of past exams** (`kb/`): 47 past exam files, an index of 530 questions, and notes on how the maze works,
+   so similar questions can be found quickly.
+2. **A copilot for ordinary questions** (`copilot.py` and the small tools): you paste a question, it explains what is asked,
+   which parts only a person can do, suggests a tool and drafts an answer. It never submits anything.
+3. **A maze kit** (`kb/maze/`, `userscript/`, `maze_agent.py`): scripts that run inside your own logged-in maze tab, explore the
+   map, read each task, solve it with code or an AI helper, and send the answer. One person, one account.
 
-## The moment the exam is live
-    python kb_tool.py fetch tds-2026-11-roe        # grader JS (guess the id from the URL: exam.sanand.workers.dev/<id>)
-    python kb_tool.py split tds-2026-11-roe        # kb/split/<exam>/<question>.js, one readable file per question
-Open the split file for a question: it contains the question text, the data generator
-(seeded `seedrandom(email + "#" + question-id)`) and the checker, so you can see exactly what is accepted.
+People always handle: the "confirm it's you" Google sign-in, team doors and group games, the four webcam/mic games, and the
+final Get my result -> Check -> Save on the exam page. Nothing here bypasses those.
 
-## What is in kb/
-- graders/: 47 exam bundles, 2025-01 .. 2026-09 (ROE, GA1-6, P1/P2) + exam.js
-- questions.tsv: 530 questions (id, title, endpoints, tech hints)  -> `kb_tool.py search "<words>"`
-- repos/: HypeMonk/ROE-hunt (skills.md playbook), sanand0/tools-in-data-science-public, tds-evals, talks
+## Quick start (copilot)
+    source .venv/bin/activate
+    pytest -q                 # 8 tests
+    python copilot.py         # paste a question, end with a line containing only "."
 
-## Patterns seen in past ROEs (from the graders)
-- REPEATS: region-containing-point (2025-01, 05, 09, 2026-01), shortest-path-between-cities (2025-01, 05, 09),
-  fastapi-timeseries-cache (2025-09, 2026-01). Re-check these first; solutions carry over.
-- Families: FastAPI/endpoint servers, DuckDB/SQL, CSV/ZIP analysis, graph (MST/shortest path), regex golf, encodings/ciphers,
-  broken JSON, file renaming with shell, embeddings/search, GitHub Actions/Pages, audio/video (Gemini), OSINT (Street View),
-  maze with constraints (keys in order, one-way, teleporters, decaying edges -> maze_solver.py), prompt-writing judged by LLM,
-  collaboration-token exchange (humans only), games/sensors (Sep 2026 P1: trading, Air Ink, face expressions, ball tracker).
-- Data is per-student (seeded by email), so another student's answer will not work.
-- Checking is client-side JS with unlimited retries: read the error message the checker throws, it names the failing rule.
+New exam goes live:
+    python kb_tool.py fetch <exam-id>      # download the exam's grader JS
+    python kb_tool.py split <exam-id>      # one readable file per question (text, data generator, checker)
+    python kb_tool.py search "maze keys"   # find similar past questions
 
-## Rules of thumb
-1. Triage all questions first; start anything with latency (deploy, GitHub, teammates) before the quick compute ones.
-2. Read the question's own checker (split file) before answering. Question beats this README.
-3. Never paste cookies/tokens/JWTs into chats or logs.
+## Maze kit
+- Start with `kb/claude-memory/roe-maze-runbook.md` (step-by-step) and `kb/maze/PROTOCOL.md` (how the maze talks to the browser).
+- `userscript/roe-maze-copilot.user.js`: in-page panel plus an agent that explores then solves; unsure answers go to "Needs you".
+- `kb/maze/boot.js`, `harvest.js`, `explore.js`: the harvester/explorer; `kb/jigsaw_solver.js` for the puzzle table;
+  `kb/maze/agent_prompt.md` for solver sub-agents.
+- `maze_agent.py`: minimal single-account API client that only observes by default.
+- Never paste your launch link, signed result, tokens or cookies into chats, logs or commits.
+
+## What worked / lessons from the real maze
+- Try one of every kind of task first. Marks per kind stop growing near its "mastery"; after that more of the same pays little.
+- Doing deployment-style tasks (Deployment desk, API service desk) early was the main gap; they pay the most.
+- Collect observatory readings before entering the Debrief Room: it closes behind you.
+- Join group puzzles early; they need real classmates.
+- Save the games' results before their deadline: Get my result -> Check -> **Save**.
+
+## Folder map
+| Path | What |
+|---|---|
+| `kb/graders/` | 47 past exam bundles (2025-01 .. 2026-09) + practice ROE |
+| `kb/questions.tsv` | index of 530 past questions |
+| `kb/maze/` | maze rules, front-end code, protocol notes, harvester/explorer |
+| `kb/claude-memory/` | runbook and lab notes (forecast, stream, puzzle table) |
+| `userscript/` | Tampermonkey co-pilot for the maze |
+| `copilot.py`, `kb_tool.py`, `cdp_dump.py` | question copilot, KB tool, page dumper (needs your own logged-in Chrome) |
+| `curl2py.py`, `fetch_helpers.py`, `data_tools.py`, `check_claims.py`, `validate_answer.py`, `sim.py`, `maze_solver.py` | small helpers |
+
+`kb/repos/` (clones of ROE-hunt and sanand0 repos) is not committed; re-clone if needed.
