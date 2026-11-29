@@ -8,8 +8,17 @@ This repo is the toolkit built to get ready for it. It has three parts:
    so similar questions can be found quickly.
 2. **A copilot for ordinary questions** (`copilot.py` and the small tools): you paste a question, it explains what is asked,
    which parts only a person can do, suggests a tool and drafts an answer. It never submits anything.
-3. **A maze kit** (`kb/maze/`, `userscript/`, `maze_agent.py`): scripts that run inside your own logged-in maze tab, explore the
-   map, read each task, solve it with code or an AI helper, and send the answer. One person, one account.
+3. **A maze kit** (`kb/maze/`, `userscript/`, `maze_agent.py`): scripts that run inside your own logged-in maze tab and act like a
+   tireless teammate. One person, one account. They:
+   - explore the whole building with a fast pathfinder that steers around known traps and avoids the Debrief Room (it closes the observatory);
+   - find and read every task, and remember the map, rooms and task levels;
+   - collect the observatory readings first, then use them for the debrief questions;
+   - hand each task to a helper agent that works out the answer with code (ciphers, checksums, logs, ledgers, primes, room forensics,
+     the food-stall forecast, the jigsaw puzzle table, the new-tab desks);
+   - check answers before sending (client tasks against their SHA-256 hash), then submit them;
+   - return to finished tasks when the next level opens.
+
+   Using it took me into the **top 10%** of the class in the real maze.
 
 People always handle: the "confirm it's you" Google sign-in, team doors and group games, the four webcam/mic games, and the
 final Get my result -> Check -> Save on the exam page. Nothing here bypasses those.
